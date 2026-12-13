@@ -2,7 +2,7 @@
 
 Tools that build one PBR override resource pack ("GTNH-PBR-Fixes") so that four PBR pack families work together on GT New Horizons 2.9.x with Modernity textures. The target is the Eclipse KuraEdit shader (OBS07 Chroma Patch) under Angelica, and Photonics NH reads the same maps.
 
-The built pack is in `GTNH-PBR-Fixes/`: copy that folder into `.minecraft/resourcepacks/` and enable it at the top of the list, above the source packs below (it overrides their maps, so they must stay installed). The `tools/` folder rebuilds it from your own installed packs.
+**Install:** download `GTNH-PBR-Fixes-<version>.zip` from [Releases](https://github.com/Gorpokki/GTNH-PBR-Merge/releases), drop it into `.minecraft/resourcepacks/`, and enable it at the top of the list. It is an overlay: keep the source packs below installed and enabled under it. No Python needed; `tools/` is only for rebuilding.
 
 Status: alpha. Built and checked on one GTNH 2.9.2 instance (zero PBR load errors in the game log).
 
