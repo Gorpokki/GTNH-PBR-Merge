@@ -71,4 +71,10 @@ The pack contains no other texture files. Its generated bump maps, colour-matche
 
 ## Credits
 
-Neon Horizons by S4mpsa. GTNH shader edits and PBR packs by KuramA-777. Modernity-GTNH-LabPBR by ImgoodWK. Modernity-GTNH by the ModernityGTNH team. Eclipse by Merlin1809. Chroma Patch and Photonics NH by OBS07 (Summxx).
+This pack is built from these projects. Thanks to their authors:
+
+- [Neon Horizons](https://github.com/S4mpsa/NeonHorizons) by S4mpsa (GPL-3.0)
+- [GTNH 2.9.X Shader Edits and PBR Packs](https://github.com/KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs) by KuramA-777
+- [Modernity-GTNH-LabPBR](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR) by ImgoodWK (MIT)
+- [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH) by the ModernityGTNH team
+- [Photonics NH](https://github.com/Summxx/PhotonicsNH) by Summxx (LGPL-3.0)
