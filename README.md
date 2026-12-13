@@ -2,9 +2,9 @@
 
 Tools that build one PBR override resource pack ("GTNH-PBR-Fixes") so that four PBR pack families work together on GT New Horizons 2.9.x with Modernity textures. The target is the Eclipse KuraEdit shader (OBS07 Chroma Patch) under Angelica, and Photonics NH reads the same maps.
 
-**This repository contains no textures or maps.** The tools read the packs you installed yourself and write the merged pack into your own `resourcepacks` folder. That keeps every source pack's license intact; see [Licensing](#licensing).
+The built pack is in `GTNH-PBR-Fixes/`: copy that folder into `.minecraft/resourcepacks/` and enable it at the top of the list, above the source packs below (it overrides their maps, so they must stay installed). The `tools/` folder rebuilds it from your own installed packs.
 
-Status: alpha. The tools were developed and checked on one GTNH 2.9.2 instance.
+Status: alpha. Built and checked on one GTNH 2.9.2 instance (zero PBR load errors in the game log).
 
 ## What you need
 
@@ -58,19 +58,16 @@ Press F3+T in game to reload after a run.
 
 ## Licensing
 
-The tools in this repository are licensed under GPL-3.0 (see `LICENSE`).
+The tools and the pack are licensed under GPL-3.0 (see `LICENSE`). The pack is built from:
 
-The pack they build is made from other people's work. It stays on your machine, and each source keeps its own license:
+| Source | License | Notice |
+|---|---|---|
+| Neon Horizons (S4mpsa) | GPL-3.0 | `LICENSE` |
+| Kura's packs (KuramA-777) | GPL-3.0 (license file shipped in the packs) | `LICENSE` |
+| Modernity-GTNH-LabPBR (ImgoodWK) | MIT | `LICENSES/Modernity-GTNH-LabPBR-MIT.txt` |
+| Chisel (19 parquet textures in the pack) | GPL-2.0 or later | `LICENSES/Chisel-LICENSE.txt` |
 
-| Source | License |
-|---|---|
-| Neon Horizons (S4mpsa) | GPL-3.0 |
-| Kura's packs (KuramA-777) | GPL-3.0 (license file shipped in the packs) |
-| Modernity-GTNH-LabPBR (ImgoodWK) | MIT |
-| Modernity-GTNH | mixed; its textures are mostly GPL-2.0 |
-| Mod textures | their mods' licenses |
-
-The generated bump maps, glow transfer and trim maps are computed from Modernity and mod textures. That is why this repository ships tools instead of the built pack.
+The pack contains no other texture files. Its generated bump maps, colour-matched glow and trim maps are new maps computed from the brightness and colours of the textures you see in game (Modernity and mod textures); they do not reproduce those textures. Animation `.mcmeta` files copy each texture's frame timing so the maps animate in step.
 
 ## Credits
 
