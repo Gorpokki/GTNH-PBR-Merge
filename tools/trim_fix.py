@@ -2,12 +2,15 @@
 Trim pixels (picked by an albedo colour rule) become polished metal; the rest matte wood. Written into the fix pack.
 Usage: py -I trim_fix.py <.minecraft>
 """
-import io, os, sys, zipfile
+import glob, io, os, sys, zipfile
 import numpy as np
 from PIL import Image
 
 mc = sys.argv[1]; fix = os.path.join(mc, 'resourcepacks', 'GTNH-PBR-Fixes')
-art = zipfile.ZipFile(os.path.join(mc, 'resourcepacks', 'Modernity-29x-889f696.zip')); ai = {e.lower(): e for e in art.namelist()}
+# the weekly Modernity-GTNH release renames its zip (Modernity-29x-<commit>.zip); exactly one must be installed
+weekly = glob.glob(os.path.join(mc, 'resourcepacks', 'Modernity-29x-*.zip'))
+assert len(weekly) == 1, f'expected one Modernity-29x-*.zip, found {weekly}'
+art = zipfile.ZipFile(weekly[0]); ai = {e.lower(): e for e in art.namelist()}
 # texture -> rule picking trim pixels from the albedo (brass is the only bright yellow in the algae casing palette)
 TRIM = {'assets/gregtech/textures/blocks/iconsets/algae_casing': lambda a: a[..., 1] >= 150,
         'assets/gregtech/textures/blocks/iconsets/algae_casing_ctm': lambda a: a[..., 1] >= 150}

@@ -58,11 +58,10 @@ Angelica animates a map only when the map has its own `.mcmeta`. Every animated 
 
 ## Rebuilding
 
-The generator scripts are in `tools/` in the GTNH-PBR-Merge repository. After any resource pack or mod update, run them in this order: `gloss_rebuild.py`, `kura_glow.py`, `trim_fix.py`, `gen_normals.py`. Each takes the `.minecraft` path. Tuning knobs: `F0_LO`, `F0_HI` and `WOOD_SMOOTH_MAX` in `gloss_rebuild.py`.
+The generator scripts are in `claude-archive/pbr-tools` in the instance. After any resource pack or mod update, run them in this order: `gloss_rebuild.py`, `kura_glow.py`, `trim_fix.py`, `gen_normals.py`. Each takes the `.minecraft` path. Tuning knobs: `F0_LO`, `F0_HI` and `WOOD_SMOOTH_MAX` in `gloss_rebuild.py`. Backups of every earlier state are zipped in `claude-archive`.
 
 ## Known limits
 
 - Material class comes from texture names (wood, stone and so on), so a few blocks may be misjudged.
 - Generated bump maps are approximations from brightness, not hand-drawn.
 - Some file names are lowercase. That works only because Windows ignores case; zipping the pack would need real-case paths.
-

@@ -4,7 +4,7 @@ Tools that build one PBR override resource pack ("GTNH-PBR-Fixes") so that four 
 
 **Install:** download `GTNH-PBR-Fixes-<version>.zip` from [Releases](https://github.com/Gorpokki/GTNH-PBR-Merge/releases), drop it into `.minecraft/resourcepacks/`, and enable it at the top of the list. It is an overlay: keep the source packs below installed and enabled under it. No Python needed; `tools/` is only for rebuilding.
 
-Status: alpha. Built and checked on one GTNH 2.9.2 instance (zero PBR load errors in the game log).
+Status: alpha. Built and checked on one GTNH instance, first on 2.9.2 (zero PBR load errors in the game log), then rebuilt for 2.9.3 with the Modernity-GTNH weekly of 2026-12-14.
 
 ## What you need
 

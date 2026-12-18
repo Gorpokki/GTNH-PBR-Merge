@@ -1,1 +1,1 @@
-{"animation": {"frametime": 5}}
+{"animation": {"frametime": 5, "interpolate": true}, "myctmlib": {"connection": "gregtech:iconsets/NAQUADAH_REACTOR_CASING_ctm"}}
