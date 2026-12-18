@@ -18,7 +18,7 @@ F0_LO, F0_HI = 20, 90          # tuning knobs: Neon's dielectric reflectance 100
 WOOD_SMOOTH_MAX = 60
 PROTECT = re.compile(r'machine_coil_\w+_foreground|vending_machine_overlay|algae_casing')
 # ponytail: material class by texture name; a per-texture material table would be exact
-ROUGH = re.compile(r'wood|plank|log(?!ic|istic)|bark|timber|leaves|leaf|sapling|dirt|grass|cobble|gravel|wool|carpet|hay|mud|soil|moss|netherrack|bookshelf|crate|barrel|treated|clay')
+ROUGH = re.compile(r'wood|plank|log(?!ic|istic)|bark|timber|leaves|leaf|sapling|dirt|grass|cobble|gravel|wool|carpet|hay|mud|soil|moss|netherrack|bookshelf|crate|barrel|treated|clay|sand')
 
 mc = sys.argv[1]; rp = os.path.join(mc, 'resourcepacks'); fix = os.path.join(rp, 'GTNH-PBR-Fixes')
 order = json.loads([l for l in open(os.path.join(mc, 'options.txt'), encoding='utf-8') if l.startswith('resourcePacks:')][0].split(':', 1)[1])
