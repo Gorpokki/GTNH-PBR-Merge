@@ -16,9 +16,12 @@ from PIL import Image
 
 F0_LO, F0_HI = 20, 90          # tuning knobs: Neon's dielectric reflectance 100..229 is squeezed into this range
 WOOD_SMOOTH_MAX = 60
+SATIN_MAX = 100                # polished sandstone: a faint satin sheen, between matte and glossy
 PROTECT = re.compile(r'machine_coil_\w+_foreground|vending_machine_overlay|algae_casing')
 # ponytail: material class by texture name; a per-texture material table would be exact
 ROUGH = re.compile(r'wood|plank|log(?!ic|istic)|bark|timber|leaves|leaf|sapling|dirt|grass|cobble|gravel|wool|carpet|hay|mud|soil|moss|netherrack|bookshelf|crate|barrel|treated|clay|sand')
+SATIN = re.compile(r'sand.*(smooth|polish)|(smooth|polish).*sand')
+def smooth_cap(name): return SATIN_MAX if SATIN.search(name) else WOOD_SMOOTH_MAX if ROUGH.search(name) else None
 
 mc = sys.argv[1]; rp = os.path.join(mc, 'resourcepacks'); fix = os.path.join(rp, 'GTNH-PBR-Fixes')
 order = json.loads([l for l in open(os.path.join(mc, 'options.txt'), encoding='utf-8') if l.startswith('resourcePacks:')][0].split(':', 1)[1])
@@ -102,7 +105,8 @@ def eclipse(a, k):
     diel = (G >= 100) & (G < 230)
     G2 = np.where(diel, np.rint(F0_LO + (G - 100) * (F0_HI - F0_LO) / 129), G)
     G2 = np.where((G >= 230) & (R < 128), F0_HI, G2)              # rough metal -> reflective dielectric
-    R2 = np.where((G2 < 230) & (R > WOOD_SMOOTH_MAX), WOOD_SMOOTH_MAX, R) if ROUGH.search(k.rsplit('/', 1)[-1]) else R
+    cap = smooth_cap(k.rsplit('/', 1)[-1])
+    R2 = np.where((G2 < 230) & (R > cap), cap, R) if cap else R
     a[..., 0], a[..., 1] = R2, G2; return a.clip(0, 255).astype(np.uint8)
 
 def fit(a, size, meta):
